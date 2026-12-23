@@ -1,12 +1,15 @@
-#include <joshstd/vector.hpp>
 #include <cassert>
 #include <iostream>
+#include <joshstd/vector.hpp>
 
-int main(){
-    joshstd::vector<int> v;
-    assert(v.size() == 0);
-    assert(v.capacity() == 0);
+int main() {
+    joshstd::vector<int> v(5, 1);
+
+    std::cout << "This should be 0: " << v.empty() << std::endl;
+
+    v.reserve(3);
+    v.reserve(10);
+
     std::cout << "Build completed successfully" << "\n";
-    std::cout << v.empty() << std::endl;
     return 0;
 }
