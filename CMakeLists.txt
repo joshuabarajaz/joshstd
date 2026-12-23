@@ -6,24 +6,36 @@ project(joshstd LANGUAGES CXX)
 
 #use c++20, no compiler extensions
 #CXX is CMake's name for C++
+# write compile commands for editor tools
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 #header only library target
 add_library(joshstd INTERFACE)
 target_include_directories(joshstd INTERFACE include)
 
-#vector test program
-add_executable(test_vector tests/test_vector.cpp)
-target_link_libraries(test_vector PRIVATE joshstd)
+# helper: test target with sanitizers
+function(add_joshstd_test name)
+    add_executable(${name} tests/${name}.cpp)
+    target_link_libraries(${name} PRIVATE joshstd)
+    target_compile_options(${name} PRIVATE
+        -Wall -Wextra -Wpedantic
+        -fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -g
+    )
+    target_link_options(${name} PRIVATE -fsanitize=address,undefined)
+endfunction()
 
-#warnings and sanitizers for tests
-target_compile_options(test_vector PRIVATE
-    -Wall -Wextra -Wpedantic
-    -fsanitize=address,undefined
-    -fno-omit-frame-pointer 
-    -g 
-)
+# tests
+add_joshstd_test(test_vector)
 
-target_link_options(test_vector PRIVATE -fsanitize=address,undefined)
+# # playground
+# add_executable(move_demo playground/move_demo.cpp)
+# target_compile_options(move_demo PRIVATE -Wall -Wextra -Wpedantic)
+
+# add_executable(templates_demo playground/templates_demo.cpp)
+# target_compile_options(templates_demo PRIVATE -Wall -Wextra -Wpedantic)
