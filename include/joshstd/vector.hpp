@@ -38,6 +38,7 @@ class vector {
     std::size_t capacity() const noexcept {
         return capacity_;
     }
+
     bool empty() const noexcept {
         return size_ ? false : true;
     }
@@ -52,6 +53,19 @@ class vector {
             capacity_ = new_cap;
             data_ = temp;
         }
+    }
+
+    void push_back(const T &value) {
+        if (size_ == capacity_) {
+            // grow one if empty, else double
+            if (!size_) {
+                reserve(1);
+            } else {
+                reserve(size_ * 2);
+            }
+        }
+        data_[size_] = value;
+        ++size_;
     }
 };
 
