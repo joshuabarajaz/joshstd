@@ -67,6 +67,16 @@ class vector {
         data_[size_] = value;
         ++size_;
     }
+
+    T &operator[](std::size_t i) {
+        return data_[i]; // returns the element itself
+    }
+    const T &operator[](std::size_t i) const {
+        // const after the member function states the function
+        // will not modify the original object in the class
+        return data_[i];
+    } // we are returning the dereferenced object, so we actually bind
+    // the reference to the object
 };
 
 } // namespace joshstd
